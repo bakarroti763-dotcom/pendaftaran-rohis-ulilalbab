@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Pendaftaran Rohis Ulilalbab SMKN 2 Pati</title>
+  <style>
+    body {
+      font-family: "Times New Roman", sans-serif;
+      background: linear-gradient(to bottom right, #f0fdf4, #d1fae5);
+      margin: 0;
+      padding: 20px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease-out;
+    }
+    .logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+    .logo img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+    }
+    h1 {
+      text-align: center;
+      color: #065f46;
+      margin-bottom: 5px;
+    }
+    p {
+      text-align: center;
+      color: #555;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #059669;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #047857;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="logo rohis.jpeg" alt="Logo Rohis">
+    </div>
+
+    <h1>Rohis Ulilalbab SMKN 2 Pati</h1>
+    <p>Formulir Pendaftaran Anggota Baru</p>
+
+    <form id="rohisForm">
+      <label for="nama">Nama Lengkap *</label>
+      <input type="text" id="nama" name="nama" required>
+
+      <label for="nis">NIS *</label>
+      <input type="text" id="nis" name="nis" required>
+
+      <label for="kelas">Kelas *</label>
+      <select id="kelas" name="kelas" required>
+        <option value="">-- Pilih Kelas --</option>
+        <option value="X">Kelas X</option>
+
+      </select>
+
+      <label for="jurusan">Jurusan *</label>
+      <select id="jurusan" name="jurusan" required>
+        <option value="">-- Pilih Jurusan --</option>
+        <option value="DPIB">DPIB</option>
+        <option value="TAV">TAV</option>
+        <option value="TOI">TOI</option>
+        <option value="MESIN">MESIN</option>
+        <option value="OTOMOTIF">OTOMOTIF</option>
+        <option value="DKV">DKV</option>
+      </select>
+
+      <label>Jenis Kelamin *</label>
+      <input type="radio" id="laki" name="jenisKelamin" value="L" required>
+      <label for="laki">Laki-laki</label>
+      <input type="radio" id="perempuan" name="jenisKelamin" value="P" required>
+      <label for="perempuan">Perempuan</label>
+
+      <label for="noHp">Nomor WhatsApp *</label>
+      <input type="tel" id="noHp" name="noHp" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+
+      <label for="alamat">Alamat *</label>
+      <textarea id="alamat" name="alamat" rows="3" required></textarea>
+
+      <label for="minat">Bidang Minat *</label>
+      <select id="minat" name="minat" required>
+        <option value="">-- Pilih Minat --</option>
+        <option value="dakwah">Dakwah & Ceramah</option>
+        <option value="tilawah">Tilawah & Tartil Qur'an</option>
+        <option value="rebana">Rebanan & Marawis</option>
+        <option value="kaligrafi">Kaligrafi</option>
+        <option value="lainnya">Lainnya</option>
+      </select>
+
+      <label for="motivasi">Motivasi *</label>
+      <textarea id="motivasi" name="motivasi" rows="4" required></textarea>
+
+      <button type="submit">Daftar Sekarang</button>
+    </form>
+
+    <div id="result" style="margin-top:20px; color:green; font-weight:bold;"></div>
+
+    <!-- DASHBOARD PENDAFTAR -->
+    <h2 style="margin-top:30px; color:#065f46;">📋 Daftar Peserta Terdaftar</h2>
+    <table id="dashboard">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>NIS</th>
+          <th>Kelas</th>
+          <th>Jurusan</th>
+          <th>Gender</th>
+          <th>No HP</th>
+          <th>Minat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data akan ditambahkan lewat JavaScript -->
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <p>© Rohis Ulilalbab SMKN 2 Pati</p>
+      <p>"Bersama membangun generasi muslim yang berakhlak mulia"</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('rohisForm');
+    const result = document.getElementById('result');
+    const dashboard = document.getElementById('dashboard').getElementsByTagName('tbody')[0];
+    let count = 1;
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Ambil data dari form
+      const nama = form.nama.value;
+      const nis = form.nis.value;
+      const kelas = form.kelas.value;
+      const jurusan = form.jurusan.value;
+      const jenisKelamin = form.jenisKelamin.value === 'L' ? 'Laki-laki' : 'Perempuan';
+      const noHp = form.noHp.value;
+      const minat = form.minat.value;
+
+      // Tambahkan ke tabel dashboard
+      const row = dashboard.insertRow();
+      row.innerHTML = `
+        <td>${count++}</td>
+        <td>${nama}</td>
+        <td>${nis}</td>
+        <td>${kelas}</td>
+        <td>${jurusan}</td>
+        <td>${jenisKelamin}</td>
+        <td>${noHp}</td>
+        <td>${minat}</td>
+      `;
+
+      // Tampilkan notifikasi & reset form
+      result.innerText = "Pendaftaran berhasil! Terima kasih telah mendaftar.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
